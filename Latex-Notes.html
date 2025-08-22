@@ -1,0 +1,712 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>LaTeXの数式豆知識</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(84, 72, 49, 0.08); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2577f2de-9609-80ca-806c-d352c7b39131" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="latex.webp"/></div><h1 class="page-title">LaTeXの数式豆知識</h1><p class="page-description"></p></header><div class="page-body"><p id="2577f2de-9609-8044-9486-ea7612ba6e81" class="">
+</p><hr id="2577f2de-9609-806c-bf77-f9ef9d18d231"/><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">1. 書体（筆記体, 花文字, 太字, 黒板文字, ドイツ文字など）<a href="https://mathlandscape.com/latex-mathcal/">[1]</a></summary><div class="indented"><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">ローマン体（<code>\mathrm</code>）</summary><div class="indented"><figure id="2577f2de-9609-8027-8552-c2e015be1f1e" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">G</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">J</mi><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">X</mi><mi mathvariant="normal">Y</mi><mi mathvariant="normal">Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">j</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">z</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">j</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">z</mi></mrow><mspace linebreak="newline"></mspace><mn>12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathrm{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathrm{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathrm{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathrm">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathrm">12345678901234567890</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">イタリック体（<code>\mathit</code>）</summary><div class="indented"><figure id="2577f2de-9609-8017-a7e4-ebd9844a7cb4" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mi>I</mi><mi>J</mi><mi>K</mi><mi>L</mi><mi>M</mi><mi>N</mi><mi>O</mi><mi>P</mi><mi>Q</mi><mi>R</mi><mi>S</mi><mi>T</mi><mi>U</mi><mi>V</mi><mi>W</mi><mi>X</mi><mi>Y</mi><mi>Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi>a</mi><mi>b</mi><mi>c</mi><mi>d</mi><mi>e</mi><mi>f</mi><mi>g</mi><mi>h</mi><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi><mi>m</mi><mi>n</mi><mi>o</mi><mi>p</mi><mi>q</mi><mi>r</mi><mi>s</mi><mi>t</mi><mi>u</mi><mi>v</mi><mi>w</mi><mi>x</mi><mi>y</mi><mi>z</mi><mi>a</mi><mi>b</mi><mi>c</mi><mi>d</mi><mi>e</mi><mi>f</mi><mi>g</mi><mi>h</mi><mi>i</mi><mi>j</mi><mi>k</mi><mi>l</mi><mi>m</mi><mi>n</mi><mi>o</mi><mi>p</mi><mi>q</mi><mi>r</mi><mi>s</mi><mi>t</mi><mi>u</mi><mi>v</mi><mi>w</mi><mi>x</mi><mi>y</mi><mi>z</mi></mrow><mspace linebreak="newline"></mspace><mn mathvariant="italic">12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathit{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathit{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathit{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathit">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathit">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathit">12345678901234567890</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">サンセリフ体（<code>\mathsf</code>）</summary><div class="indented"><figure id="2577f2de-9609-8021-be53-cba17321ed11" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="sans-serif">A</mi><mi mathvariant="sans-serif">B</mi><mi mathvariant="sans-serif">C</mi><mi mathvariant="sans-serif">D</mi><mi mathvariant="sans-serif">E</mi><mi mathvariant="sans-serif">F</mi><mi mathvariant="sans-serif">G</mi><mi mathvariant="sans-serif">H</mi><mi mathvariant="sans-serif">I</mi><mi mathvariant="sans-serif">J</mi><mi mathvariant="sans-serif">K</mi><mi mathvariant="sans-serif">L</mi><mi mathvariant="sans-serif">M</mi><mi mathvariant="sans-serif">N</mi><mi mathvariant="sans-serif">O</mi><mi mathvariant="sans-serif">P</mi><mi mathvariant="sans-serif">Q</mi><mi mathvariant="sans-serif">R</mi><mi mathvariant="sans-serif">S</mi><mi mathvariant="sans-serif">T</mi><mi mathvariant="sans-serif">U</mi><mi mathvariant="sans-serif">V</mi><mi mathvariant="sans-serif">W</mi><mi mathvariant="sans-serif">X</mi><mi mathvariant="sans-serif">Y</mi><mi mathvariant="sans-serif">Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi mathvariant="sans-serif">a</mi><mi mathvariant="sans-serif">b</mi><mi mathvariant="sans-serif">c</mi><mi mathvariant="sans-serif">d</mi><mi mathvariant="sans-serif">e</mi><mi mathvariant="sans-serif">f</mi><mi mathvariant="sans-serif">g</mi><mi mathvariant="sans-serif">h</mi><mi mathvariant="sans-serif">i</mi><mi mathvariant="sans-serif">j</mi><mi mathvariant="sans-serif">k</mi><mi mathvariant="sans-serif">l</mi><mi mathvariant="sans-serif">m</mi><mi mathvariant="sans-serif">n</mi><mi mathvariant="sans-serif">o</mi><mi mathvariant="sans-serif">p</mi><mi mathvariant="sans-serif">q</mi><mi mathvariant="sans-serif">r</mi><mi mathvariant="sans-serif">s</mi><mi mathvariant="sans-serif">t</mi><mi mathvariant="sans-serif">u</mi><mi mathvariant="sans-serif">v</mi><mi mathvariant="sans-serif">w</mi><mi mathvariant="sans-serif">x</mi><mi mathvariant="sans-serif">y</mi><mi mathvariant="sans-serif">z</mi><mi mathvariant="sans-serif">a</mi><mi mathvariant="sans-serif">b</mi><mi mathvariant="sans-serif">c</mi><mi mathvariant="sans-serif">d</mi><mi mathvariant="sans-serif">e</mi><mi mathvariant="sans-serif">f</mi><mi mathvariant="sans-serif">g</mi><mi mathvariant="sans-serif">h</mi><mi mathvariant="sans-serif">i</mi><mi mathvariant="sans-serif">j</mi><mi mathvariant="sans-serif">k</mi><mi mathvariant="sans-serif">l</mi><mi mathvariant="sans-serif">m</mi><mi mathvariant="sans-serif">n</mi><mi mathvariant="sans-serif">o</mi><mi mathvariant="sans-serif">p</mi><mi mathvariant="sans-serif">q</mi><mi mathvariant="sans-serif">r</mi><mi mathvariant="sans-serif">s</mi><mi mathvariant="sans-serif">t</mi><mi mathvariant="sans-serif">u</mi><mi mathvariant="sans-serif">v</mi><mi mathvariant="sans-serif">w</mi><mi mathvariant="sans-serif">x</mi><mi mathvariant="sans-serif">y</mi><mi mathvariant="sans-serif">z</mi></mrow><mspace linebreak="newline"></mspace><mn mathvariant="sans-serif">12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathsf{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathsf{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathsf{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8194em;vertical-align:-0.125em;"></span><span class="mord"><span class="mord mathsf">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathsf">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.6556em;"></span><span class="mord"><span class="mord mathsf">12345678901234567890</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">タイプライタ体（<code>\mathtt</code>）</summary><div class="indented"><figure id="2577f2de-9609-80dc-a7ec-f6a3befedae6" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="monospace">A</mi><mi mathvariant="monospace">B</mi><mi mathvariant="monospace">C</mi><mi mathvariant="monospace">D</mi><mi mathvariant="monospace">E</mi><mi mathvariant="monospace">F</mi><mi mathvariant="monospace">G</mi><mi mathvariant="monospace">H</mi><mi mathvariant="monospace">I</mi><mi mathvariant="monospace">J</mi><mi mathvariant="monospace">K</mi><mi mathvariant="monospace">L</mi><mi mathvariant="monospace">M</mi><mi mathvariant="monospace">N</mi><mi mathvariant="monospace">O</mi><mi mathvariant="monospace">P</mi><mi mathvariant="monospace">Q</mi><mi mathvariant="monospace">R</mi><mi mathvariant="monospace">S</mi><mi mathvariant="monospace">T</mi><mi mathvariant="monospace">U</mi><mi mathvariant="monospace">V</mi><mi mathvariant="monospace">W</mi><mi mathvariant="monospace">X</mi><mi mathvariant="monospace">Y</mi><mi mathvariant="monospace">Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi mathvariant="monospace">a</mi><mi mathvariant="monospace">b</mi><mi mathvariant="monospace">c</mi><mi mathvariant="monospace">d</mi><mi mathvariant="monospace">e</mi><mi mathvariant="monospace">f</mi><mi mathvariant="monospace">g</mi><mi mathvariant="monospace">h</mi><mi mathvariant="monospace">i</mi><mi mathvariant="monospace">j</mi><mi mathvariant="monospace">k</mi><mi mathvariant="monospace">l</mi><mi mathvariant="monospace">m</mi><mi mathvariant="monospace">n</mi><mi mathvariant="monospace">o</mi><mi mathvariant="monospace">p</mi><mi mathvariant="monospace">q</mi><mi mathvariant="monospace">r</mi><mi mathvariant="monospace">s</mi><mi mathvariant="monospace">t</mi><mi mathvariant="monospace">u</mi><mi mathvariant="monospace">v</mi><mi mathvariant="monospace">w</mi><mi mathvariant="monospace">x</mi><mi mathvariant="monospace">y</mi><mi mathvariant="monospace">z</mi><mi mathvariant="monospace">a</mi><mi mathvariant="monospace">b</mi><mi mathvariant="monospace">c</mi><mi mathvariant="monospace">d</mi><mi mathvariant="monospace">e</mi><mi mathvariant="monospace">f</mi><mi mathvariant="monospace">g</mi><mi mathvariant="monospace">h</mi><mi mathvariant="monospace">i</mi><mi mathvariant="monospace">j</mi><mi mathvariant="monospace">k</mi><mi mathvariant="monospace">l</mi><mi mathvariant="monospace">m</mi><mi mathvariant="monospace">n</mi><mi mathvariant="monospace">o</mi><mi mathvariant="monospace">p</mi><mi mathvariant="monospace">q</mi><mi mathvariant="monospace">r</mi><mi mathvariant="monospace">s</mi><mi mathvariant="monospace">t</mi><mi mathvariant="monospace">u</mi><mi mathvariant="monospace">v</mi><mi mathvariant="monospace">w</mi><mi mathvariant="monospace">x</mi><mi mathvariant="monospace">y</mi><mi mathvariant="monospace">z</mi></mrow><mspace linebreak="newline"></mspace><mn mathvariant="monospace">12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathtt{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathtt{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathtt{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.75em;vertical-align:-0.1389em;"></span><span class="mord"><span class="mord mathtt">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.2222em;"></span><span class="mord"><span class="mord mathtt">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord"><span class="mord mathtt">12345678901234567890</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">太字（<code>\mathbf</code>）</summary><div class="indented"><figure id="2577f2de-9609-80f6-8ef4-c51b1e633f53" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="bold">A</mi><mi mathvariant="bold">B</mi><mi mathvariant="bold">C</mi><mi mathvariant="bold">D</mi><mi mathvariant="bold">E</mi><mi mathvariant="bold">F</mi><mi mathvariant="bold">G</mi><mi mathvariant="bold">H</mi><mi mathvariant="bold">I</mi><mi mathvariant="bold">J</mi><mi mathvariant="bold">K</mi><mi mathvariant="bold">L</mi><mi mathvariant="bold">M</mi><mi mathvariant="bold">N</mi><mi mathvariant="bold">O</mi><mi mathvariant="bold">P</mi><mi mathvariant="bold">Q</mi><mi mathvariant="bold">R</mi><mi mathvariant="bold">S</mi><mi mathvariant="bold">T</mi><mi mathvariant="bold">U</mi><mi mathvariant="bold">V</mi><mi mathvariant="bold">W</mi><mi mathvariant="bold">X</mi><mi mathvariant="bold">Y</mi><mi mathvariant="bold">Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi mathvariant="bold">a</mi><mi mathvariant="bold">b</mi><mi mathvariant="bold">c</mi><mi mathvariant="bold">d</mi><mi mathvariant="bold">e</mi><mi mathvariant="bold">f</mi><mi mathvariant="bold">g</mi><mi mathvariant="bold">h</mi><mi mathvariant="bold">i</mi><mi mathvariant="bold">j</mi><mi mathvariant="bold">k</mi><mi mathvariant="bold">l</mi><mi mathvariant="bold">m</mi><mi mathvariant="bold">n</mi><mi mathvariant="bold">o</mi><mi mathvariant="bold">p</mi><mi mathvariant="bold">q</mi><mi mathvariant="bold">r</mi><mi mathvariant="bold">s</mi><mi mathvariant="bold">t</mi><mi mathvariant="bold">u</mi><mi mathvariant="bold">v</mi><mi mathvariant="bold">w</mi><mi mathvariant="bold">x</mi><mi mathvariant="bold">y</mi><mi mathvariant="bold">z</mi><mi mathvariant="bold">a</mi><mi mathvariant="bold">b</mi><mi mathvariant="bold">c</mi><mi mathvariant="bold">d</mi><mi mathvariant="bold">e</mi><mi mathvariant="bold">f</mi><mi mathvariant="bold">g</mi><mi mathvariant="bold">h</mi><mi mathvariant="bold">i</mi><mi mathvariant="bold">j</mi><mi mathvariant="bold">k</mi><mi mathvariant="bold">l</mi><mi mathvariant="bold">m</mi><mi mathvariant="bold">n</mi><mi mathvariant="bold">o</mi><mi mathvariant="bold">p</mi><mi mathvariant="bold">q</mi><mi mathvariant="bold">r</mi><mi mathvariant="bold">s</mi><mi mathvariant="bold">t</mi><mi mathvariant="bold">u</mi><mi mathvariant="bold">v</mi><mi mathvariant="bold">w</mi><mi mathvariant="bold">x</mi><mi mathvariant="bold">y</mi><mi mathvariant="bold">z</mi></mrow><mspace linebreak="newline"></mspace><mn mathvariant="bold">12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathbf{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathbf{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathbf{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbf">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathbf">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">12345678901234567890</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">太字（<code>\boldsymbol</code>, <code>\bm</code>）</summary><div class="indented"><figure id="2577f2de-9609-8010-982b-c9b371842b98" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi><mrow><mi mathvariant="bold-italic">A</mi><mi mathvariant="bold-italic">B</mi><mi mathvariant="bold-italic">C</mi><mi mathvariant="bold-italic">D</mi><mi mathvariant="bold-italic">E</mi><mi mathvariant="bold-italic">F</mi><mi mathvariant="bold-italic">G</mi><mi mathvariant="bold-italic">H</mi><mi mathvariant="bold-italic">I</mi><mi mathvariant="bold-italic">J</mi><mi mathvariant="bold-italic">K</mi><mi mathvariant="bold-italic">L</mi><mi mathvariant="bold-italic">M</mi><mi mathvariant="bold-italic">N</mi><mi mathvariant="bold-italic">O</mi><mi mathvariant="bold-italic">P</mi><mi mathvariant="bold-italic">Q</mi><mi mathvariant="bold-italic">R</mi><mi mathvariant="bold-italic">S</mi><mi mathvariant="bold-italic">T</mi><mi mathvariant="bold-italic">U</mi><mi mathvariant="bold-italic">V</mi><mi mathvariant="bold-italic">W</mi><mi mathvariant="bold-italic">X</mi><mi mathvariant="bold-italic">Y</mi><mi mathvariant="bold-italic">Z</mi></mrow></mi><mspace linebreak="newline"></mspace><mi><mrow><mi mathvariant="bold-italic">a</mi><mi mathvariant="bold-italic">b</mi><mi mathvariant="bold-italic">c</mi><mi mathvariant="bold-italic">d</mi><mi mathvariant="bold-italic">e</mi><mi mathvariant="bold-italic">f</mi><mi mathvariant="bold-italic">g</mi><mi mathvariant="bold-italic">h</mi><mi mathvariant="bold-italic">i</mi><mi mathvariant="bold-italic">j</mi><mi mathvariant="bold-italic">k</mi><mi mathvariant="bold-italic">l</mi><mi mathvariant="bold-italic">m</mi><mi mathvariant="bold-italic">n</mi><mi mathvariant="bold-italic">o</mi><mi mathvariant="bold-italic">p</mi><mi mathvariant="bold-italic">q</mi><mi mathvariant="bold-italic">r</mi><mi mathvariant="bold-italic">s</mi><mi mathvariant="bold-italic">t</mi><mi mathvariant="bold-italic">u</mi><mi mathvariant="bold-italic">v</mi><mi mathvariant="bold-italic">w</mi><mi mathvariant="bold-italic">x</mi><mi mathvariant="bold-italic">y</mi><mi mathvariant="bold-italic">z</mi><mi mathvariant="bold-italic">a</mi><mi mathvariant="bold-italic">b</mi><mi mathvariant="bold-italic">c</mi><mi mathvariant="bold-italic">d</mi><mi mathvariant="bold-italic">e</mi><mi mathvariant="bold-italic">f</mi><mi mathvariant="bold-italic">g</mi><mi mathvariant="bold-italic">h</mi><mi mathvariant="bold-italic">i</mi><mi mathvariant="bold-italic">j</mi><mi mathvariant="bold-italic">k</mi><mi mathvariant="bold-italic">l</mi><mi mathvariant="bold-italic">m</mi><mi mathvariant="bold-italic">n</mi><mi mathvariant="bold-italic">o</mi><mi mathvariant="bold-italic">p</mi><mi mathvariant="bold-italic">q</mi><mi mathvariant="bold-italic">r</mi><mi mathvariant="bold-italic">s</mi><mi mathvariant="bold-italic">t</mi><mi mathvariant="bold-italic">u</mi><mi mathvariant="bold-italic">v</mi><mi mathvariant="bold-italic">w</mi><mi mathvariant="bold-italic">x</mi><mi mathvariant="bold-italic">y</mi><mi mathvariant="bold-italic">z</mi></mrow></mi><mspace linebreak="newline"></mspace><mi><mn mathvariant="bold">12345678901234567890</mn></mi></mrow><annotation encoding="application/x-tex">\boldsymbol{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\boldsymbol{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\boldsymbol{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.06979em;">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.04213em;">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord"><span class="mord mathbf">12345678901234567890</span></span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">黒板太字（<code>\mathbb</code>）</summary><div class="indented"><figure id="2577f2de-9609-80ff-ac60-ce30ae638ad6" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">A</mi><mi mathvariant="double-struck">B</mi><mi mathvariant="double-struck">C</mi><mi mathvariant="double-struck">D</mi><mi mathvariant="double-struck">E</mi><mi mathvariant="double-struck">F</mi><mi mathvariant="double-struck">G</mi><mi mathvariant="double-struck">H</mi><mi mathvariant="double-struck">I</mi><mi mathvariant="double-struck">J</mi><mi mathvariant="double-struck">K</mi><mi mathvariant="double-struck">L</mi><mi mathvariant="double-struck">M</mi><mi mathvariant="double-struck">N</mi><mi mathvariant="double-struck">O</mi><mi mathvariant="double-struck">P</mi><mi mathvariant="double-struck">Q</mi><mi mathvariant="double-struck">R</mi><mi mathvariant="double-struck">S</mi><mi mathvariant="double-struck">T</mi><mi mathvariant="double-struck">U</mi><mi mathvariant="double-struck">V</mi><mi mathvariant="double-struck">W</mi><mi mathvariant="double-struck">X</mi><mi mathvariant="double-struck">Y</mi><mi mathvariant="double-struck">Z</mi></mrow><annotation encoding="application/x-tex">\mathbb{ABCDEFGHIJKLMNOPQRSTUVWXYZ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8556em;vertical-align:-0.1667em;"></span><span class="mord"><span class="mord mathbb">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">筆記体(カリグラフィー)（<code>\mathcal</code>）</summary><div class="indented"><figure id="2577f2de-9609-8030-9dc7-d765db954dbc" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">A</mi><mi mathvariant="script">B</mi><mi mathvariant="script">C</mi><mi mathvariant="script">D</mi><mi mathvariant="script">E</mi><mi mathvariant="script">F</mi><mi mathvariant="script">G</mi><mi mathvariant="script">H</mi><mi mathvariant="script">I</mi><mi mathvariant="script">J</mi><mi mathvariant="script">K</mi><mi mathvariant="script">L</mi><mi mathvariant="script">M</mi><mi mathvariant="script">N</mi><mi mathvariant="script">O</mi><mi mathvariant="script">P</mi><mi mathvariant="script">Q</mi><mi mathvariant="script">R</mi><mi mathvariant="script">S</mi><mi mathvariant="script">T</mi><mi mathvariant="script">U</mi><mi mathvariant="script">V</mi><mi mathvariant="script">W</mi><mi mathvariant="script">X</mi><mi mathvariant="script">Y</mi><mi mathvariant="script">Z</mi></mrow><annotation encoding="application/x-tex">\mathcal{ABCDEFGHIJKLMNOPQRSTUVWXYZ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7805em;vertical-align:-0.0972em;"></span><span class="mord"><span class="mord mathcal">A</span><span class="mord mathcal" style="margin-right:0.05834em;">BC</span><span class="mord mathcal" style="margin-right:0.02778em;">D</span><span class="mord mathcal" style="margin-right:0.00965em;">EFGH</span><span class="mord mathcal" style="margin-right:0.07382em;">I</span><span class="mord mathcal" style="margin-right:0.18472em;">J</span><span class="mord mathcal" style="margin-right:0.01445em;">K</span><span class="mord mathcal">LM</span><span class="mord mathcal" style="margin-right:0.14736em;">N</span><span class="mord mathcal" style="margin-right:0.02778em;">O</span><span class="mord mathcal" style="margin-right:0.08222em;">P</span><span class="mord mathcal">Q</span><span class="mord mathcal">R</span><span class="mord mathcal" style="margin-right:0.075em;">S</span><span class="mord mathcal" style="margin-right:0.25417em;">T</span><span class="mord mathcal" style="margin-right:0.09931em;">U</span><span class="mord mathcal" style="margin-right:0.08222em;">V</span><span class="mord mathcal" style="margin-right:0.08222em;">W</span><span class="mord mathcal" style="margin-right:0.14643em;">X</span><span class="mord mathcal" style="margin-right:0.08222em;">Y</span><span class="mord mathcal" style="margin-right:0.07944em;">Z</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">花文字(スクリプトフォント)（<code>\mathscr</code>）</summary><div class="indented"><figure id="2577f2de-9609-8014-b58f-ef4bf84a3134" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">A</mi><mi mathvariant="script">B</mi><mi mathvariant="script">C</mi><mi mathvariant="script">D</mi><mi mathvariant="script">E</mi><mi mathvariant="script">F</mi><mi mathvariant="script">G</mi><mi mathvariant="script">H</mi><mi mathvariant="script">I</mi><mi mathvariant="script">J</mi><mi mathvariant="script">K</mi><mi mathvariant="script">L</mi><mi mathvariant="script">M</mi><mi mathvariant="script">N</mi><mi mathvariant="script">O</mi><mi mathvariant="script">P</mi><mi mathvariant="script">Q</mi><mi mathvariant="script">R</mi><mi mathvariant="script">S</mi><mi mathvariant="script">T</mi><mi mathvariant="script">U</mi><mi mathvariant="script">V</mi><mi mathvariant="script">W</mi><mi mathvariant="script">X</mi><mi mathvariant="script">Y</mi><mi mathvariant="script">Z</mi></mrow><annotation encoding="application/x-tex">\mathscr{ABCDEFGHIJKLMNOPQRSTUVWXYZ}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9778em;vertical-align:-0.2778em;"></span><span class="mord"><span class="mord mathscr" style="margin-right:0.24037em;">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span></span></span></span></div></figure></div></details><details open=""><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">ドイツ文字(フラクトゥール)（<code>\mathfrak</code>）</summary><div class="indented"><figure id="2577f2de-9609-806c-909d-e12a04d8550b" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="fraktur">A</mi><mi mathvariant="fraktur">B</mi><mi mathvariant="fraktur">C</mi><mi mathvariant="fraktur">D</mi><mi mathvariant="fraktur">E</mi><mi mathvariant="fraktur">F</mi><mi mathvariant="fraktur">G</mi><mi mathvariant="fraktur">H</mi><mi mathvariant="fraktur">I</mi><mi mathvariant="fraktur">J</mi><mi mathvariant="fraktur">K</mi><mi mathvariant="fraktur">L</mi><mi mathvariant="fraktur">M</mi><mi mathvariant="fraktur">N</mi><mi mathvariant="fraktur">O</mi><mi mathvariant="fraktur">P</mi><mi mathvariant="fraktur">Q</mi><mi mathvariant="fraktur">R</mi><mi mathvariant="fraktur">S</mi><mi mathvariant="fraktur">T</mi><mi mathvariant="fraktur">U</mi><mi mathvariant="fraktur">V</mi><mi mathvariant="fraktur">W</mi><mi mathvariant="fraktur">X</mi><mi mathvariant="fraktur">Y</mi><mi mathvariant="fraktur">Z</mi></mrow><mspace linebreak="newline"></mspace><mrow><mi mathvariant="fraktur">a</mi><mi mathvariant="fraktur">b</mi><mi mathvariant="fraktur">c</mi><mi mathvariant="fraktur">d</mi><mi mathvariant="fraktur">e</mi><mi mathvariant="fraktur">f</mi><mi mathvariant="fraktur">g</mi><mi mathvariant="fraktur">h</mi><mi mathvariant="fraktur">i</mi><mi mathvariant="fraktur">j</mi><mi mathvariant="fraktur">k</mi><mi mathvariant="fraktur">l</mi><mi mathvariant="fraktur">m</mi><mi mathvariant="fraktur">n</mi><mi mathvariant="fraktur">o</mi><mi mathvariant="fraktur">p</mi><mi mathvariant="fraktur">q</mi><mi mathvariant="fraktur">r</mi><mi mathvariant="fraktur">s</mi><mi mathvariant="fraktur">t</mi><mi mathvariant="fraktur">u</mi><mi mathvariant="fraktur">v</mi><mi mathvariant="fraktur">w</mi><mi mathvariant="fraktur">x</mi><mi mathvariant="fraktur">y</mi><mi mathvariant="fraktur">z</mi><mi mathvariant="fraktur">a</mi><mi mathvariant="fraktur">b</mi><mi mathvariant="fraktur">c</mi><mi mathvariant="fraktur">d</mi><mi mathvariant="fraktur">e</mi><mi mathvariant="fraktur">f</mi><mi mathvariant="fraktur">g</mi><mi mathvariant="fraktur">h</mi><mi mathvariant="fraktur">i</mi><mi mathvariant="fraktur">j</mi><mi mathvariant="fraktur">k</mi><mi mathvariant="fraktur">l</mi><mi mathvariant="fraktur">m</mi><mi mathvariant="fraktur">n</mi><mi mathvariant="fraktur">o</mi><mi mathvariant="fraktur">p</mi><mi mathvariant="fraktur">q</mi><mi mathvariant="fraktur">r</mi><mi mathvariant="fraktur">s</mi><mi mathvariant="fraktur">t</mi><mi mathvariant="fraktur">u</mi><mi mathvariant="fraktur">v</mi><mi mathvariant="fraktur">w</mi><mi mathvariant="fraktur">x</mi><mi mathvariant="fraktur">y</mi><mi mathvariant="fraktur">z</mi></mrow><mspace linebreak="newline"></mspace><mn mathvariant="fraktur">12345678901234567890</mn></mrow><annotation encoding="application/x-tex">\mathfrak{ABCDEFGHIJKLMNOPQRSTUVWXYZ}\\
+\mathfrak{abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz}\\
+\mathfrak{12345678901234567890}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1891em;"></span><span class="mord"><span class="mord mathfrak">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1891em;"></span><span class="mord"><span class="mord mathfrak">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz</span></span></span><span class="mspace newline"></span><span class="base"><span class="strut" style="height:0.8805em;vertical-align:-0.1891em;"></span><span class="mord"><span class="mord mathfrak">12345678901234567890</span></span></span></span></span></span></div></figure></div></details></div></details><hr id="2577f2de-9609-8061-a962-e7c7d7dc1f20"/><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">2. ギリシャ文字<a href="https://science-log.com/%e6%95%b0%e5%ad%a6/%e6%95%b0%e5%bc%8f%e3%81%ab%e5%87%ba%e3%81%a6%e3%81%8f%e3%82%8b%e6%96%87%e5%ad%97%e3%83%bb%e8%a8%98%e5%8f%b7%e3%81%aelatex%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e9%9b%86/">[2]</a></summary><div class="indented"><table id="2577f2de-9609-80c7-9b40-d1adefeb5333" class="simple-table"><thead class="simple-table-header"><tr id="2577f2de-9609-8007-ae8e-d5f7b5b310ac"><th id="Au?Q" class="simple-table-header-color simple-table-header" style="width:110.65625px"><strong>大文字</strong></th><th id="sFJ&lt;" class="simple-table-header-color simple-table-header" style="width:110.66666666666667px"><strong>記法</strong></th><th id="Ldzv" class="simple-table-header-color simple-table-header" style="width:110.66666666666667px"><strong>小文字</strong></th><th id="PBb=" class="simple-table-header-color simple-table-header" style="width:110.66666666666667px"><strong>記法</strong></th><th id="@~~=" class="simple-table-header-color simple-table-header" style="width:110.66666666666667px"><strong>変体</strong></th><th id="NR:k" class="simple-table-header-color simple-table-header" style="width:110.66666666666667px"><strong>記法</strong></th></tr></thead><tbody><tr id="2577f2de-9609-803a-b100-ee66769c424d"><td id="Au?Q" class="" style="width:110.65625px">A</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">A</td><td id="Ldzv" class="" style="width:110.66666666666667px">α</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\alpha</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8022-9ec1-e45722ccc974"><td id="Au?Q" class="" style="width:110.65625px">B</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">B</td><td id="Ldzv" class="" style="width:110.66666666666667px">β</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\beta</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8007-b9d8-d09b52193873"><td id="Au?Q" class="" style="width:110.65625px">Γ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Gamma</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">γ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\gamma</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80dc-b484-dc1714021e7d"><td id="Au?Q" class="" style="width:110.65625px">Δ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Delta</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">δ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\delta</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8055-bb54-cf7c3ba44018"><td id="Au?Q" class="" style="width:110.65625px">E</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">E</td><td id="Ldzv" class="" style="width:110.66666666666667px">ϵ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\epsilon</code></td><td id="@~~=" class="" style="width:110.66666666666667px">ε</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\varepsilon</code></td></tr><tr id="2577f2de-9609-803a-a6a2-e59a68c78792"><td id="Au?Q" class="" style="width:110.65625px">Z</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">Z</td><td id="Ldzv" class="" style="width:110.66666666666667px">ζ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\zeta</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80a7-8c51-d4d672a3ae5c"><td id="Au?Q" class="" style="width:110.65625px">H</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">H</td><td id="Ldzv" class="" style="width:110.66666666666667px">η</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\eta</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80b9-96c3-d547434d9e90"><td id="Au?Q" class="" style="width:110.65625px">Θ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Theta</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">θ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\theta</code></td><td id="@~~=" class="" style="width:110.66666666666667px">ϑ</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\vartheta</code></td></tr><tr id="2577f2de-9609-8073-a9e5-c306f4f4c213"><td id="Au?Q" class="" style="width:110.65625px">I</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">I</td><td id="Ldzv" class="" style="width:110.66666666666667px">ι</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\iota</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80e6-af7a-d80ee32a56de"><td id="Au?Q" class="" style="width:110.65625px">K</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">K</td><td id="Ldzv" class="" style="width:110.66666666666667px">κ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\kappa</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80ed-b892-f9619498d33e"><td id="Au?Q" class="" style="width:110.65625px">Λ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Lambda</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">λ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\lambda</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80f6-8f68-f5dbb2991f47"><td id="Au?Q" class="" style="width:110.65625px">M</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">M</td><td id="Ldzv" class="" style="width:110.66666666666667px">μ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\mu</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8075-b3f6-fa1b8969ccc1"><td id="Au?Q" class="" style="width:110.65625px">N</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">N</td><td id="Ldzv" class="" style="width:110.66666666666667px">ν</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\nu</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8020-be11-d3a68278041c"><td id="Au?Q" class="" style="width:110.65625px">Ξ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Xi</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">ξ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\xi</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-8044-9fe3-e3046d1ae000"><td id="Au?Q" class="" style="width:110.65625px">O</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">O</td><td id="Ldzv" class="" style="width:110.66666666666667px">o</td><td id="PBb=" class="" style="width:110.66666666666667px">o</td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80e8-8ef5-fbc07c2ad917"><td id="Au?Q" class="" style="width:110.65625px">Π</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Pi</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">π</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\pi</code></td><td id="@~~=" class="" style="width:110.66666666666667px">ϖ</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\varpi</code></td></tr><tr id="2577f2de-9609-80f4-a698-caa755ff2a35"><td id="Au?Q" class="" style="width:110.65625px">P</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">P</td><td id="Ldzv" class="" style="width:110.66666666666667px">ρ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\rho</code></td><td id="@~~=" class="" style="width:110.66666666666667px">ϱ</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\varrho</code></td></tr><tr id="2577f2de-9609-802a-86d1-e595f31025c7"><td id="Au?Q" class="" style="width:110.65625px">Σ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Sigma</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">σ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\sigma</code></td><td id="@~~=" class="" style="width:110.66666666666667px">ς</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\varsigma</code></td></tr><tr id="2577f2de-9609-805b-a752-deac16929bb8"><td id="Au?Q" class="" style="width:110.65625px">T</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">T</td><td id="Ldzv" class="" style="width:110.66666666666667px">τ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\tau</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80ac-9ab3-c5f1a0a1ca5a"><td id="Au?Q" class="" style="width:110.65625px">Υ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Upsilon</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">υ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\upsilon</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-808a-9e13-dd9c78ca8f2c"><td id="Au?Q" class="" style="width:110.65625px">Φ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Phi</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">ϕ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\phi</code></td><td id="@~~=" class="" style="width:110.66666666666667px">φ</td><td id="NR:k" class="" style="width:110.66666666666667px"><code>\varphi</code></td></tr><tr id="2577f2de-9609-8024-9867-ed82d1bd1ece"><td id="Au?Q" class="" style="width:110.65625px">X</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px">X</td><td id="Ldzv" class="" style="width:110.66666666666667px">χ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\chi</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-809c-9995-e408c21b4d7e"><td id="Au?Q" class="" style="width:110.65625px">Ψ</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Psi</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">ψ</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\psi</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr><tr id="2577f2de-9609-80e7-bc2d-fcbcee5a90f5"><td id="Au?Q" class="" style="width:110.65625px">Ω</td><td id="sFJ&lt;" class="" style="width:110.66666666666667px"><code>\Omega</code></td><td id="Ldzv" class="" style="width:110.66666666666667px">ω</td><td id="PBb=" class="" style="width:110.66666666666667px"><code>\omega</code></td><td id="@~~=" class="" style="width:110.66666666666667px"></td><td id="NR:k" class="" style="width:110.66666666666667px"></td></tr></tbody></table></div></details><hr id="2577f2de-9609-8071-9163-fefb3fb15b54"/><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">3. 演算子, アクセント<a href="https://science-log.com/%e6%95%b0%e5%ad%a6/%e6%95%b0%e5%bc%8f%e3%81%ab%e5%87%ba%e3%81%a6%e3%81%8f%e3%82%8b%e6%96%87%e5%ad%97%e3%83%bb%e8%a8%98%e5%8f%b7%e3%81%aelatex%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e9%9b%86/">[2]</a><a href="https://mathlandscape.com/latex-accent/">[3]</a></summary><div class="indented"><div id="2577f2de-9609-80a1-b79d-fabc1e224d85" class="column-list"><div id="2577f2de-9609-802d-8ab6-d560bd97a6e1" style="width:50%" class="column"><h3 id="2577f2de-9609-80a5-920f-d7573c950d57" class="">二項演算子</h3><table id="2577f2de-9609-8039-8cc9-d14c810290f4" class="simple-table"><thead class="simple-table-header"><tr id="2577f2de-9609-807b-b129-de44ebc04e52"><th id="Xsw;" class="simple-table-header-color simple-table-header" style="width:35px"></th><th id="oKfa" class="simple-table-header-color simple-table-header" style="width:116px"><strong>記法</strong></th><th id="WiCU" class="simple-table-header-color simple-table-header" style="width:35px"></th><th id="^k|T" class="simple-table-header-color simple-table-header" style="width:124px"><strong>記法</strong></th></tr></thead><tbody><tr id="2577f2de-9609-80e4-b944-f7216fa58e4e"><td id="Xsw;" class="" style="width:35px">±</td><td id="oKfa" class="" style="width:116px"><code>\pm</code></td><td id="WiCU" class="" style="width:35px">∓</td><td id="^k|T" class="" style="width:124px"><code>\mp</code></td></tr><tr id="2577f2de-9609-8088-a640-d9c5208b8351"><td id="Xsw;" class="" style="width:35px">×</td><td id="oKfa" class="" style="width:116px"><code>\times</code></td><td id="WiCU" class="" style="width:35px">÷</td><td id="^k|T" class="" style="width:124px"><code>\div</code></td></tr><tr id="2577f2de-9609-80cc-9fd1-ddf5df3e0230"><td id="Xsw;" class="" style="width:35px">∗</td><td id="oKfa" class="" style="width:116px"><code>\ast</code></td><td id="WiCU" class="" style="width:35px">⋆</td><td id="^k|T" class="" style="width:124px"><code>\star</code></td></tr><tr id="2577f2de-9609-80ab-a0d6-d21d595c3d23"><td id="Xsw;" class="" style="width:35px">∘</td><td id="oKfa" class="" style="width:116px"><code>\circ</code></td><td id="WiCU" class="" style="width:35px">∙</td><td id="^k|T" class="" style="width:124px"><code>\bullet</code></td></tr><tr id="2577f2de-9609-80b3-a1fb-d99c131f35eb"><td id="Xsw;" class="" style="width:35px">⋅</td><td id="oKfa" class="" style="width:116px"><code>\cdot</code></td><td id="WiCU" class="" style="width:35px">∩</td><td id="^k|T" class="" style="width:124px"><code>\cap</code></td></tr><tr id="2577f2de-9609-802e-8794-e1197ddbc6df"><td id="Xsw;" class="" style="width:35px">∪</td><td id="oKfa" class="" style="width:116px"><code>\cup</code></td><td id="WiCU" class="" style="width:35px">⊎</td><td id="^k|T" class="" style="width:124px"><code>\uplus</code></td></tr><tr id="2577f2de-9609-80d4-b200-d49f2d14f9bf"><td id="Xsw;" class="" style="width:35px">⊓</td><td id="oKfa" class="" style="width:116px"><code>\sqcap</code></td><td id="WiCU" class="" style="width:35px">⊔</td><td id="^k|T" class="" style="width:124px"><code>\sqcup</code></td></tr><tr id="2577f2de-9609-803c-9fe3-f63ba46f0aec"><td id="Xsw;" class="" style="width:35px">∨</td><td id="oKfa" class="" style="width:116px"><code>\vee</code></td><td id="WiCU" class="" style="width:35px">∧</td><td id="^k|T" class="" style="width:124px"><code>\wedge</code></td></tr><tr id="2577f2de-9609-80e4-baf9-c51b184c4751"><td id="Xsw;" class="" style="width:35px">∖</td><td id="oKfa" class="" style="width:116px"><code>\setminus</code></td><td id="WiCU" class="" style="width:35px">≀</td><td id="^k|T" class="" style="width:124px"><code>\wr</code></td></tr><tr id="2577f2de-9609-80d7-a4dc-e6d33f0c3a57"><td id="Xsw;" class="" style="width:35px">⊕</td><td id="oKfa" class="" style="width:116px"><code>\oplus</code></td><td id="WiCU" class="" style="width:35px">⊖</td><td id="^k|T" class="" style="width:124px"><code>\ominus</code></td></tr><tr id="2577f2de-9609-80d4-9149-fe210676b115"><td id="Xsw;" class="" style="width:35px">⊗</td><td id="oKfa" class="" style="width:116px"><code>\otimes</code></td><td id="WiCU" class="" style="width:35px">⊙</td><td id="^k|T" class="" style="width:124px"><code>\odot</code></td></tr><tr id="2577f2de-9609-80d0-bbac-d6a00ba3f592"><td id="Xsw;" class="" style="width:35px">◯</td><td id="oKfa" class="" style="width:116px"><code>\bigcirc</code></td><td id="WiCU" class="" style="width:35px">⋄</td><td id="^k|T" class="" style="width:124px"><code>\diamond</code></td></tr><tr id="2577f2de-9609-80f5-a53e-f75a766f3c86"><td id="Xsw;" class="" style="width:35px">△</td><td id="oKfa" class="" style="width:116px"><code>\bigtriangleup</code></td><td id="WiCU" class="" style="width:35px">▽</td><td id="^k|T" class="" style="width:124px"><code>\bigtriangledown</code></td></tr><tr id="2577f2de-9609-80ea-9168-f378f92d43e9"><td id="Xsw;" class="" style="width:35px">◃</td><td id="oKfa" class="" style="width:116px"><code>\triangleleft</code></td><td id="WiCU" class="" style="width:35px">▹</td><td id="^k|T" class="" style="width:124px"><code>\triangleright</code></td></tr><tr id="2577f2de-9609-80f9-8dbb-d96ad132bcdf"><td id="Xsw;" class="" style="width:35px">†</td><td id="oKfa" class="" style="width:116px"><code>\dagger</code></td><td id="WiCU" class="" style="width:35px">†</td><td id="^k|T" class="" style="width:124px"><code>\ddagger</code></td></tr><tr id="2577f2de-9609-8054-95ff-df0006431df8"><td id="Xsw;" class="" style="width:35px">⨿</td><td id="oKfa" class="" style="width:116px"><code>\amalg</code></td><td id="WiCU" class="" style="width:35px"></td><td id="^k|T" class="" style="width:124px"></td></tr></tbody></table><p id="2577f2de-9609-8039-8db2-ea79d9ec1694" class="">
+</p></div><div id="2577f2de-9609-806c-bd39-f135838ab44a" style="width:50%" class="column"><h3 id="2577f2de-9609-80c1-ae58-cbf356e113b6" class="">関係演算子</h3><table id="2577f2de-9609-8041-9481-e5b51b8f7d24" class="simple-table"><thead class="simple-table-header"><tr id="2577f2de-9609-808f-807e-f55728e6bfb9"><th id="L~:x" class="simple-table-header-color simple-table-header" style="width:35px"></th><th id="|MTM" class="simple-table-header-color simple-table-header" style="width:102px"><strong>記法</strong></th><th id="{\B?" class="simple-table-header-color simple-table-header" style="width:35px"></th><th id="lCYA" class="simple-table-header-color simple-table-header" style="width:106px"><strong>記法</strong></th></tr></thead><tbody><tr id="2577f2de-9609-80c7-9b9b-ff78839e0eb1"><td id="L~:x" class="" style="width:35px">≤</td><td id="|MTM" class="" style="width:102px"><code>\le（\leq）</code></td><td id="{\B?" class="" style="width:35px">≦</td><td id="lCYA" class="" style="width:106px"><code>\leqq</code></td></tr><tr id="2577f2de-9609-8006-8faf-cc381327dbca"><td id="L~:x" class="" style="width:35px">≥</td><td id="|MTM" class="" style="width:102px"><code>\ge（\geq）</code></td><td id="{\B?" class="" style="width:35px">≧</td><td id="lCYA" class="" style="width:106px"><code>\geqq</code></td></tr><tr id="2577f2de-9609-801a-8ca2-dbb0b760957a"><td id="L~:x" class="" style="width:35px">≺</td><td id="|MTM" class="" style="width:102px"><code>\prec</code></td><td id="{\B?" class="" style="width:35px">≻</td><td id="lCYA" class="" style="width:106px"><code>\succ</code></td></tr><tr id="2577f2de-9609-8071-83ee-c1a4b6faea0f"><td id="L~:x" class="" style="width:35px">⪯</td><td id="|MTM" class="" style="width:102px"><code>\preceq</code></td><td id="{\B?" class="" style="width:35px">⪰</td><td id="lCYA" class="" style="width:106px"><code>\succeq</code></td></tr><tr id="2577f2de-9609-8088-b08e-c154b36106a8"><td id="L~:x" class="" style="width:35px">≪</td><td id="|MTM" class="" style="width:102px"><code>\ll</code></td><td id="{\B?" class="" style="width:35px">≫</td><td id="lCYA" class="" style="width:106px"><code>\gg</code></td></tr><tr id="2577f2de-9609-80f0-8fa3-d4cea20c967a"><td id="L~:x" class="" style="width:35px">⊂</td><td id="|MTM" class="" style="width:102px"><code>\subset</code></td><td id="{\B?" class="" style="width:35px">⊃</td><td id="lCYA" class="" style="width:106px"><code>\supset</code></td></tr><tr id="2577f2de-9609-80fc-9b92-cb2c56988184"><td id="L~:x" class="" style="width:35px">⊆</td><td id="|MTM" class="" style="width:102px"><code>\subseteq</code></td><td id="{\B?" class="" style="width:35px">⊇</td><td id="lCYA" class="" style="width:106px"><code>\supseteq</code></td></tr><tr id="2577f2de-9609-8016-9840-c11558fc986e"><td id="L~:x" class="" style="width:35px">⊑</td><td id="|MTM" class="" style="width:102px"><code>\sqsubseteq</code></td><td id="{\B?" class="" style="width:35px">⊒</td><td id="lCYA" class="" style="width:106px"><code>\sqsupseteq</code></td></tr><tr id="2577f2de-9609-8022-b1d1-ee4c3bed0b7a"><td id="L~:x" class="" style="width:35px">⊢</td><td id="|MTM" class="" style="width:102px"><code>\vdash</code></td><td id="{\B?" class="" style="width:35px">⊣</td><td id="lCYA" class="" style="width:106px"><code>\dashv</code></td></tr><tr id="2577f2de-9609-8047-9424-e258d43c90f6"><td id="L~:x" class="" style="width:35px">∈</td><td id="|MTM" class="" style="width:102px"><code>\in</code></td><td id="{\B?" class="" style="width:35px">∋</td><td id="lCYA" class="" style="width:106px"><code>\ni</code></td></tr><tr id="2577f2de-9609-80fb-9d88-c590bff0575c"><td id="L~:x" class="" style="width:35px">∉</td><td id="|MTM" class="" style="width:102px"><code>\notin</code></td><td id="{\B?" class="" style="width:35px">≠</td><td id="lCYA" class="" style="width:106px"><code>\ne</code></td></tr><tr id="2577f2de-9609-80da-9dfc-e9b12638a95c"><td id="L~:x" class="" style="width:35px">∼</td><td id="|MTM" class="" style="width:102px"><code>\sim</code></td><td id="{\B?" class="" style="width:35px">≡</td><td id="lCYA" class="" style="width:106px"><code>\equiv</code></td></tr><tr id="2577f2de-9609-8027-98f2-c596f186b46d"><td id="L~:x" class="" style="width:35px">≍</td><td id="|MTM" class="" style="width:102px"><code>\asymp</code></td><td id="{\B?" class="" style="width:35px">≃</td><td id="lCYA" class="" style="width:106px"><code>\simeq</code></td></tr><tr id="2577f2de-9609-8040-aa9b-c2aec2feb700"><td id="L~:x" class="" style="width:35px">≅</td><td id="|MTM" class="" style="width:102px"><code>\cong</code></td><td id="{\B?" class="" style="width:35px">≈</td><td id="lCYA" class="" style="width:106px"><code>\approx</code></td></tr><tr id="2577f2de-9609-8021-856d-c65aaf2a045f"><td id="L~:x" class="" style="width:35px">≐</td><td id="|MTM" class="" style="width:102px"><code>\doteq</code></td><td id="{\B?" class="" style="width:35px">≠</td><td id="lCYA" class="" style="width:106px"><code>\neq</code></td></tr><tr id="2577f2de-9609-80dc-8ff2-fd05aaf3c233"><td id="L~:x" class="" style="width:35px">⊨</td><td id="|MTM" class="" style="width:102px"><code>\models</code></td><td id="{\B?" class="" style="width:35px">∝</td><td id="lCYA" class="" style="width:106px"><code>\propto</code></td></tr><tr id="2577f2de-9609-8029-b3d7-d6d7d56c4641"><td id="L~:x" class="" style="width:35px">∣</td><td id="|MTM" class="" style="width:102px"><code>\mid</code></td><td id="{\B?" class="" style="width:35px">⊥</td><td id="lCYA" class="" style="width:106px"><code>\perp</code></td></tr><tr id="2577f2de-9609-800e-bacf-e50f80ece23a"><td id="L~:x" class="" style="width:35px">⋈</td><td id="|MTM" class="" style="width:102px"><code>\bowtie</code></td><td id="{\B?" class="" style="width:35px">∥</td><td id="lCYA" class="" style="width:106px"><code>\parallel</code></td></tr><tr id="2577f2de-9609-809f-afb7-ce30966f39d7"><td id="L~:x" class="" style="width:35px">⌢⌢</td><td id="|MTM" class="" style="width:102px"><code>\frown</code></td><td id="{\B?" class="" style="width:35px">⌣⌣</td><td id="lCYA" class="" style="width:106px"><code>\smile</code></td></tr></tbody></table></div></div><h3 id="2577f2de-9609-80c5-8ba9-f92aed75382f" class="">アクセント記号</h3><table id="2577f2de-9609-80c5-a7ec-fa7925c06921" class="simple-table"><tbody><tr id="2577f2de-9609-8060-8473-f00516f01753"><th id="Nt{C" class="simple-table-header-color simple-table-header" style="width:53.84375px"></th><td id="O|YW" class="" style="width:58.515625px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">^</span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="N&gt;NJ" class="" style="width:54.84375px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="O;uD" class="" style="width:94.85714285714286px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder accentunder="true"><mi>a</mi><mo stretchy="true">‾</mo></munder></mrow><annotation encoding="application/x-tex">\underline{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6306em;vertical-align:-0.2em;"></span><span class="mord underline"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.84em;"><span class="pstrut" style="height:3em;"></span><span class="underline-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2em;"><span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="S?mZ" class="" style="width:57.84375px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">\dot{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="~UD]" class="" style="width:60.84375px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>a</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.714em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">a</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2355em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width='0.471em' height='0.714em' style='width:0.471em' viewBox='0 0 471 714' preserveAspectRatio='xMinYMin'><path d='M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z'/></svg></span></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="O[C\" class="" style="width:81px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>a</mi><mi>b</mi></mrow><mo stretchy="true">^</mo></mover></mrow><annotation encoding="application/x-tex">\widehat{ab}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9944em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ab</span></span></span><span class="svg-align" style="top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.3em;"><svg xmlns="http://www.w3.org/2000/svg" width='100%' height='0.3em' viewBox='0 0 2364 300' preserveAspectRatio='none'><path d='M1181 0h2l1171 176c6 0 10 5 10 11l-2 23c-1 6-5 10
+-11 10h-1L1182 67 15 220h-1c-6 0-10-4-11-10l-2-23c-1-6 4-11 10-11z'/></svg></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td><td id="Y|F:" class="" style="width:128.84375px"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><span data-token-index="0" contenteditable="false" class="notion-text-equation-token" style="user-select:all;-webkit-user-select:all;-moz-user-select:all"><span></span><span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><mi>a</mi><mi>b</mi></mrow><mo stretchy="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\overrightarrow{ab}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2164em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.2164em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ab</span></span></span><span class="svg-align" style="top:-3.6944em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="height:0.522em;min-width:0.888em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='0.522em' viewBox='0 0 400000 522' preserveAspectRatio='xMaxYMin slice'><path d='M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z'/></svg></span></span></span></span></span></span></span></span></span></span><span>﻿</span></span></td></tr><tr id="2577f2de-9609-80e0-a39c-c03b880ac102"><th id="Nt{C" class="simple-table-header-color simple-table-header" style="width:53.84375px"><strong>記法</strong></th><td id="O|YW" class="" style="width:58.515625px"><code>\hat</code> </td><td id="N&gt;NJ" class="" style="width:54.84375px"><code>\bar</code></td><td id="O;uD" class="" style="width:94.85714285714286px"><code>\underline</code></td><td id="S?mZ" class="" style="width:57.84375px"><code>\dot</code></td><td id="~UD]" class="" style="width:60.84375px"><code>\vec</code></td><td id="O[C\" class="" style="width:81px"><code>\widehat</code></td><td id="Y|F:" class="" style="width:128.84375px"><code>\overrightarrow</code></td></tr></tbody></table></div></details><hr id="2577f2de-9609-8004-8cb6-c41f19fecf52"/><p id="2577f2de-9609-804c-9dcf-c7ebd620ef1d" class="">
+</p><h2 id="2577f2de-9609-805b-9fe9-fc4b77e8414a" class="">課題</h2><p id="2577f2de-9609-80cb-bd28-d3e835c0b7e4" class="">下の更新式をLaTeXで書いてみよう！</p><figure id="2577f2de-9609-80f3-af96-cde07c2787ec" class="equation"><style>@import url('https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>α</mi><mrow><mi>u</mi><mi>v</mi></mrow><mrow><mi>n</mi><mi>e</mi><mi>w</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>n</mi></munder><munder><mo>∑</mo><mi>k</mi></munder><munder><mo>∑</mo><mi>l</mi></munder><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></munder><mfrac><mrow><msubsup><mi>P</mi><mi>M</mi><mrow><mi>o</mi><mi>l</mi><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><mrow><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>∈</mo><mi>A</mi><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></munder><msubsup><mi>P</mi><mi>M</mi><mrow><mi>o</mi><mi>l</mi><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></mfrac><msub><mi>C</mi><mrow><mi>n</mi><mi>k</mi><mi>l</mi><mi>u</mi><mi>v</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><msup><mi>u</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><mi>n</mi></munder><munder><mo>∑</mo><mi>k</mi></munder><munder><mo>∑</mo><mi>l</mi></munder><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></munder><mfrac><mrow><msubsup><mi>P</mi><mi>M</mi><mrow><mi>o</mi><mi>l</mi><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></munder><munder><mo>∑</mo><mrow><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>∈</mo><mi>A</mi><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></munder><msubsup><mi>P</mi><mi>M</mi><mrow><mi>o</mi><mi>l</mi><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>k</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msubsup><mi>y</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><msup><mi>l</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></msubsup><mo separator="true">,</mo><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow></mfrac><msub><mi>C</mi><mrow><mi>n</mi><mi>k</mi><mi>l</mi><mi>u</mi><mi>v</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\alpha^{new}_{uv} = \frac{\sum_{n} \sum_{k} \sum_{l} \sum_{a \in A(x_n^{(k)}, y_n^{(l)})} \frac{P^{old}_M(x_n^{(k)}, y_n^{(l)}, a) }{\sum_{k&#x27;} \sum_{l&#x27;} \sum_{a&#x27; \in A(x_n^{(k&#x27;)}, y_n^{(l&#x27;)})} P^{old}_M(x_n^{(k&#x27;)}, y_n^{(l&#x27;)}, a&#x27;)} C_{nkluv}}{\sum_{u&#x27;} \sum_{v&#x27;} \sum_{n} \sum_{k} \sum_{l} \sum_{a \in A(x_n^{(k)}, y_n^{(l)})} \frac{P^{old}_M(x_n^{(k)}, y_n^{(l)}, a) }{\sum_{k&#x27;} \sum_{l&#x27;} \sum_{a&#x27; \in A(x_n^{(k&#x27;)}, y_n^{(l&#x27;)})} P^{old}_M(x_n^{(k&#x27;)}, y_n^{(l&#x27;)}, a&#x27;)} C_{nkluv}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9614em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-2.453em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">uv</span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:5.2014em;vertical-align:-2.4017em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.7997em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.2889em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1783em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1783em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3448em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7414em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight">A</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5716em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2889em;"><span style="top:-2.3989em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2854em;"><span style="top:-2.2854em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3214em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2854em;"><span style="top:-2.2854em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3214em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3448em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:3.0317em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight">A</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4444em;"><span style="top:-2.5678em;margin-left:0em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mathnormal mtight">n</span></span><span style="top:-3.4444em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2818em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4444em;"><span style="top:-2.5678em;margin-left:-0.0359em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mathnormal mtight">n</span></span><span style="top:-3.4444em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2818em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8881em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8408em;"><span style="top:-2.1607em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">M</span></span></span><span style="top:-2.8448em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3393em;"><span></span></span></span></span></span></span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1302em;"><span style="top:-2.4481em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.1302em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1302em;"><span style="top:-2.4481em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.1302em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.5475em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8408em;"><span style="top:-2.1607em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">M</span></span></span><span style="top:-2.8448em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3393em;"><span></span></span></span></span></span></span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">a</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2228em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">nk</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">uv</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.5189em;"><span class="pstrut" style="height:3.2889em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-4.9017em;"><span class="pstrut" style="height:3.2889em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3448em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7414em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight">A</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0591em;"><span style="top:-2.377em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.0591em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5716em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1869em;"><span style="top:-2.3989em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2854em;"><span style="top:-2.2854em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3214em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2854em;"><span style="top:-2.2854em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3214em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mop mtight"><span class="mop op-symbol small-op mtight" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.3448em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:3.0317em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight">A</span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4444em;"><span style="top:-2.5678em;margin-left:0em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mathnormal mtight">n</span></span><span style="top:-3.4444em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2818em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4444em;"><span style="top:-2.5678em;margin-left:-0.0359em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mathnormal mtight">n</span></span><span style="top:-3.4444em;margin-right:0.1em;"><span class="pstrut" style="height:2.8496em;"></span><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2818em;"><span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8881em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8408em;"><span style="top:-2.1607em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">M</span></span></span><span style="top:-2.8448em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3393em;"><span></span></span></span></span></span></span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1302em;"><span style="top:-2.4481em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.1302em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1302em;"><span style="top:-2.4481em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.1302em;margin-right:0.0714em;"><span class="pstrut" style="height:2.6068em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8496em;"><span style="top:-2.8496em;margin-right:0.1em;"><span class="pstrut" style="height:2.5556em;"></span><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1587em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.5102em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.927em;"><span style="top:-2.214em;margin-left:-0.1389em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">M</span></span></span><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286em;"><span></span></span></span></span></span></span><span class="mopen mtight">(</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9667em;"><span style="top:-2.2497em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-2.9667em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9667em;"><span style="top:-2.2497em;margin-left:-0.0359em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-2.9667em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5357em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286em;"><span></span></span></span></span></span></span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">a</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2228em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">nk</span><span class="mord mathnormal mtight" style="margin-right:0.01968em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">uv</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.4017em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></figure><p id="2577f2de-9609-801d-baba-c527b75863c8" class="">
+</p><h2 id="2577f2de-9609-800b-aa83-d48c730f000b" class="">参考文献</h2><p id="2577f2de-9609-80fd-84a5-da01cc8c0638" class="">[1] <a href="https://mathlandscape.com/latex-mathcal/">https://mathlandscape.com/latex-mathcal/</a></p><p id="2577f2de-9609-80af-8e3a-ff0eb4bcb047" class="">[2] <a href="https://science-log.com/%e6%95%b0%e5%ad%a6/%e6%95%b0%e5%bc%8f%e3%81%ab%e5%87%ba%e3%81%a6%e3%81%8f%e3%82%8b%e6%96%87%e5%ad%97%e3%83%bb%e8%a8%98%e5%8f%b7%e3%81%aelatex%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e9%9b%86/">https://science-log.com/%e6%95%b0%e5%ad%a6/%e6%95%b0%e5%bc%8f%e3%81%ab%e5%87%ba%e3%81%a6%e3%81%8f%e3%82%8b%e6%96%87%e5%ad%97%e3%83%bb%e8%a8%98%e5%8f%b7%e3%81%aelatex%e3%82%b3%e3%83%9e%e3%83%b3%e3%83%89%e9%9b%86/</a></p><p id="2577f2de-9609-809f-902a-cfb951f3dc48" class="">[3] <a href="https://mathlandscape.com/latex-accent/">【LaTeX】アクセント記号のコマンド22個+16個一覧 | 数学の景色</a></p><p id="2577f2de-9609-808b-a372-e5545eda0112" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
